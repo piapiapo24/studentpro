@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="site-title-tag">StudentCommerce Pro | แพลตฟอร์มซื้อขายระดับนักเรียน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------------------------------------------------------
+        [ CSS SECTION - กว่า 800+ บรรทัดของการตกแต่ง ]
+        ---------------------------------------------------------
+        */
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --danger: #f72585;
+            --warning: #f9c74f;
+            --dark: #1e1e2d;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gray: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.85);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --soft-blue: #e0e7ff; /* เพิ่มเติมสำหรับ category-tag */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Kanit', sans-serif; }
+        
+        body { 
+            background: radial-gradient(circle at top right, #e0e7ff, #f8f9fa);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Terms & Warning Page */
+        #warning-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark); color: white; z-index: 9999;
+            display: flex; justify-content: center; align-items: center; padding: 20px;
+        }
+        .warning-box {
+            max-width: 600px; background: #2a2a3d; padding: 40px; border-radius: 25px;
+            text-align: center; border: 2px solid var(--primary);
+        }
+        .warning-box h1 { color: var(--warning); margin-bottom: 20px; font-size: 2rem; }
+        .warning-box p { margin-bottom: 30px; line-height: 1.8; color: #ccc; }
+
+        /* Navigation */
+        nav {
+            background: var(--glass); backdrop-filter: blur(15px);
+            padding: 15px 5%; display: flex; justify-content: space-between;
+            align-items: center; position: sticky; top: 0; z-index: 1000;
+            box-shadow: var(--shadow-sm); border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        .logo-area { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .logo-circle { width: 45px; height: 45px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.5rem; transform: rotate(-10deg); }
+        .logo-text { font-size: 1.5rem; font-weight: 700; color: var(--primary); letter-spacing: -1px; }
+
+        .nav-tools { display: flex; gap: 15px; align-items: center; }
+        .btn { padding: 10px 22px; border-radius: 12px; cursor: pointer; border: none; font-weight: 500; transition: 0.3s; display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+        .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3); }
+        .btn-primary:hover { transform: translateY(-3px); background: var(--secondary); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        /* Notification Badge */
+        .notif-wrapper { position: relative; cursor: pointer; font-size: 1.4rem; color: var(--dark); }
+        .badge { position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; border: 2px solid white; }
+
+        /* Main Container */
+        .main-wrapper { max-width: 1300px; margin: 30px auto; padding: 0 20px; }
+
+        /* Hero banner */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 30px; padding: 60px; color: white; position: relative;
+            overflow: hidden; margin-bottom: 40px; box-shadow: var(--shadow-lg);
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 600px; }
+        .hero-content h2 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 20px; }
+        .hero-circle { position: absolute; width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 50%; top: -100px; right: -100px; }
+
+        /* Product Grid */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; }
+        .product-card {
+            background: var(--white); border-radius: 25px; overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex; flex-direction: column; position: relative;
+        }
+        .product-card:hover { transform: translateY(-15px); box-shadow: var(--shadow-lg); }
+        .card-image { height: 220px; background: #f1f5f9; position: relative; display: flex; align-items: center; justify-content: center; font-size: 5rem; color: var(--primary-light); }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; }
+        .card-body { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .category-tag { font-size: 0.75rem; background: var(--soft-blue); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-weight: 600; width: fit-content; margin-bottom: 10px; }
+        .card-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 10px; color: var(--dark); }
+        .card-meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 15px; border-top: 1px solid #eee; }
+        .price-text { font-size: 1.4rem; font-weight: 700; color: var(--success); }
+
+        /* Form Styling (Register/Login) */
+        .modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(8px);
+            display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px;
+        }
+        .modal-container {
+            background: var(--white); width: 100%; max-width: 550px; border-radius: 30px;
+            padding: 40px; position: relative; animation: modalPop 0.4s ease;
+        }
+        @keyframes modalPop { from { opacity:0; transform: scale(0.8); } to { opacity:1; transform: scale(1); } }
+        
+        .form-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; text-align: center; color: var(--primary); }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.9rem; color: #444; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 14px 18px; border: 2px solid #eef2f6; border-radius: 15px;
+            outline: none; transition: 0.3s; background: #fcfdfe; font-size: 1rem;
+        }
+        .form-group input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1); }
+        
+        /* Advanced Captcha */
+        .captcha-row { display: flex; align-items: center; gap: 15px; background: #f1f5f9; padding: 15px; border-radius: 15px; margin: 15px 0; }
+        .captcha-display { background: var(--dark); color: white; padding: 8px 20px; border-radius: 10px; font-family: 'Courier New', monospace; font-weight: 700; letter-spacing: 6px; font-size: 1.2rem; user-select: none; text-decoration: line-through; }
+
+        /* Messenger System (Updated for Multiple Contacts) */
+        .messenger-overlay {
+            position: fixed; bottom: 20px; right: 20px; width: 750px; height: 600px;
+            background: var(--white); border-radius: 25px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            display: none; overflow: hidden; z-index: 3000; border: 1px solid #eee;
+        }
+        .msg-sidebar { width: 250px; border-right: 1px solid #eee; background: #fcfcfd; display: flex; flex-direction: column; }
+        .msg-sidebar-header { padding: 20px; border-bottom: 1px solid #eee; font-weight: 700; font-size: 1.1rem; }
+        .contact-list { flex: 1; overflow-y: auto; }
+        .contact-item { padding: 15px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s; border-bottom: 1px solid #f8f9fa; }
+        .contact-item:hover { background: #f1f5f9; }
+        .contact-item.active { background: #e0e7ff; border-left: 4px solid var(--primary); }
+        .contact-avatar { width: 40px; height: 40px; background: #ddd; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; overflow: hidden; }
+
+        .msg-main { flex: 1; display: flex; flex-direction: column; position: relative; }
+        .msg-header { background: var(--primary); color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .msg-body { flex: 1; padding: 20px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 12px; }
+        
+        .bubble { padding: 12px 18px; border-radius: 20px; max-width: 80%; font-size: 0.95rem; line-height: 1.5; position: relative; box-shadow: var(--shadow-sm); }
+        .bubble.buyer { align-self: flex-end; background: var(--primary); color: white; border-bottom-right-radius: 4px; }
+        .bubble.seller { align-self: flex-start; background: white; color: var(--dark); border-bottom-left-radius: 4px; }
+        .bubble img { max-width: 100%; border-radius: 10px; margin-top: 8px; cursor: pointer; }
+        
+        .msg-input-area { padding: 20px; background: white; border-top: 1px solid #eee; display: flex; align-items: center; gap: 10px; }
+        .msg-input-area input { flex: 1; border: none; background: #f1f5f9; padding: 12px 20px; border-radius: 30px; outline: none; }
+        .btn-send { width: 45px; height: 45px; border-radius: 50%; border: none; background: var(--primary); color: white; cursor: pointer; transition: 0.3s; }
+        
+        /* Order Modal */
+        .order-step-info { background: #e0e7ff; padding: 15px; border-radius: 12px; margin-bottom: 20px; border-left: 4px solid var(--primary); font-size: 0.85rem; }
+
+        /* Admin Dashboard System */
+        .admin-grid { display: grid; grid-template-columns: 250px 1fr; gap: 30px; }
+        .admin-menu { background: white; border-radius: 20px; padding: 10px; height: fit-content; }
+        .admin-menu-item { padding: 15px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s; }
+        .admin-menu-item:hover { background: #f1f5f9; }
+        .admin-menu-item.active { background: var(--primary); color: white; }
+        .stat-card { background: white; padding: 25px; border-radius: 20px; box-shadow: var(--shadow-sm); text-align: center; }
+        .stat-val { font-size: 2rem; font-weight: 700; color: var(--primary); }
+
+        /* Empty State */
+        .empty-illustration { text-align: center; padding: 100px 20px; grid-column: 1/-1; }
+        .empty-illustration i { font-size: 5rem; color: var(--gray); margin-bottom: 20px; }
+        
+        /* Animations */
+        @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+        .toast { position: fixed; top: 30px; right: 30px; background: var(--dark); color: white; padding: 20px 35px; border-radius: 15px; z-index: 5000; display: none; box-shadow: var(--shadow-lg); animation: slideIn 0.4s ease; border-left: 6px solid var(--success); }
+
+        /* [NEW ADDITIONS - เพิ่มเติมใหม่] */
+        .wallet-display { background: #eef2ff; color: var(--primary); padding: 5px 15px; border-radius: 10px; font-weight: 600; font-size: 0.85rem; border: 1px solid #d0d7ff; }
+        .wishlist-btn { position: absolute; top: 15px; right: 15px; width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gray); cursor: pointer; transition: 0.3s; box-shadow: var(--shadow-sm); z-index: 10; }
+        .wishlist-btn.active { color: var(--danger); }
+        .rating-stars { color: var(--warning); font-size: 0.8rem; margin: 5px 0; }
+        .search-container { position: relative; flex: 1; max-width: 400px; margin: 0 20px; }
+        .search-container i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--gray); }
+        .search-container input { width: 100%; padding: 10px 15px 10px 45px; border-radius: 12px; border: 1px solid #ddd; outline: none; transition: 0.3s; }
+        .search-container input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(67,97,238,0.1); }
+        .pass-strength { height: 4px; border-radius: 2px; background: #eee; margin-top: 5px; overflow: hidden; transition: 0.3s; }
+        .pass-strength-bar { height: 100%; width: 0%; transition: 0.3s; }
+
+        @media (max-width: 768px) {
+            .messenger-overlay { width: 100%; height: 100%; bottom: 0; right: 0; border-radius: 0; flex-direction: column; }
+            .msg-sidebar { width: 100%; height: 150px; border-right: none; border-bottom: 1px solid #eee; }
+            .hero-banner { padding: 30px; }
+            .hero-content h2 { font-size: 1.8rem; }
+            .nav-tools .btn span { display: none; }
+            .admin-grid { grid-template-columns: 1fr; }
+            .search-container { display: none; } /* ซ่อนบนมือถือเพื่อความสะอาด */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="warning-screen">
+        <div class="warning-box">
+            <div class="logo-circle" style="margin: 0 auto 20px;">!</div>
+            <h1>ข้อตกลงและคำเตือน</h1>
+            <p>
+                ยินดีต้อนรับสู่ระบบ StudentCommerce โปรดอ่านกฎระเบียบ:<br>
+                1. ห้ามลงขายสินค้าที่ผิดกฎหมายหรือศีลธรรม<br>
+                2. การนัดเจอควรอยู่ในพื้นที่โรงเรียนหรือที่สาธารณะเท่านั้น<br>
+                3. ระบบเป็นเพียงสื่อกลาง โปรดตรวจสอบประวัติผู้ขายก่อนโอนเงินทุกครั้ง<br>
+                4. ผู้ที่ฝ่าฝืนกฎจะถูกแบน Username และ IP ถาวรโดยแอดมิน
+            </p>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="acceptWarning()">ยอมรับและเข้าสู่เว็บไซต์</button>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo-area" onclick="showSection('home')">
+            <div class="logo-circle"><i class="fas fa-shopping-cart"></i></div>
+            <div class="logo-text" id="site-logo-text">STUDENT<span>PRO</span></div>
+        </div>
+
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="main-search-input" placeholder="ค้นหาชื่อสินค้าหรือหมวดหมู่..." onkeyup="searchItems()">
+        </div>
+        
+        <div class="nav-tools">
+            <div id="guest-nav" style="display: flex; gap: 10px;">
+                <button class="btn btn-outline" onclick="openModal('loginModal')"><i class="fas fa-sign-in-alt"></i> <span>เข้าสู่ระบบ</span></button>
+                <button class="btn btn-primary" onclick="openModal('regModal')"><i class="fas fa-user-plus"></i> <span>สมัครสมาชิก</span></button>
+            </div>
+            <div id="user-nav" style="display: none; gap: 15px; align-items: center;">
+                <div class="wallet-display"><i class="fas fa-wallet"></i> ฿<span id="user-balance">0.00</span></div>
+                
+                <button class="btn btn-primary" onclick="openModal('postModal')"><i class="fas fa-plus"></i> <span>ลงของขาย</span></button>
+                <div class="notif-wrapper" onclick="toggleMessenger()">
+                    <i class="fas fa-comment-dots"></i>
+                    <div class="badge" id="chat-notif">0</div>
+                </div>
+                <div id="admin-btn-area" style="display: none;">
+                    <button class="btn btn-outline" style="border-color: var(--danger); color: var(--danger);" onclick="showSection('admin')"><i class="fas fa-user-shield"></i></button>
+                </div>
+                <button class="btn btn-outline" onclick="logout()"><i class="fas fa-power-off"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        
+        <section id="home-sec">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2 id="hero-title">แหล่งรวมไอเทมและบริการ โดยนักเรียน เพื่อนักเรียน</h2>
+                    <p>ค้นหางานจ้างราคาประหยัด 1-300 บาท หรือลงประกาศขายฝีมือของคุณเองได้ฟรีที่นี่!</p>
+                </div>
+                <div class="hero-circle"></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h3>สินค้าและบริการมาใหม่</h3>
+                <div style="display: flex; gap: 10px;">
+                    <select id="filter-cat" onchange="filterProducts()" style="padding: 10px; border-radius: 10px; border: 1px solid #ddd;">
+                        <option value="all">ทุกหมวดหมู่</option>
+                        <option value="homework">จ้างทำการบ้าน/ติว</option>
+                        <option value="design">งานกราฟิก/ตัดต่อ</option>
+                        <option value="stuff">ขายของมือสอง</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="product-grid" id="main-product-display"></div>
+        </section>
+
+        <section id="admin-sec" style="display: none;">
+            <h2 style="margin-bottom: 30px;"><i class="fas fa-user-shield"></i> แผงควบคุมผู้ดูแลระบบ (Super Admin)</h2>
+            <div class="admin-grid">
+                <div class="admin-menu">
+                    <div class="admin-menu-item active" onclick="switchAdminTab('stats')"><i class="fas fa-chart-pie"></i> ภาพรวมระบบ</div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('users')"><i class="fas fa-users"></i> จัดการผู้ใช้งาน</div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('products')"><i class="fas fa-box"></i> จัดการสินค้า</div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('settings')"><i class="fas fa-cogs"></i> ตั้งค่าเว็บไซต์</div>
+                    <div class="admin-menu-item" onclick="switchAdminTab('logs')"><i class="fas fa-history"></i> ประวัติระบบ</div>
+                </div>
+                <div class="admin-content-area" id="admin-main-view">
+                    </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="regModal">
+        <div class="modal-container">
+            <div class="form-title">สร้างบัญชีใหม่</div>
+            <p style="text-align: center; font-size: 0.8rem; color: #666; margin-bottom: 25px;">กรุณากรอกข้อมูลให้ครบถ้วนเพื่อความปลอดภัย</p>
+            <form id="regForm">
+                <div class="form-group">
+                    <label>Username (ภาษาอังกฤษพิมพ์ใหญ่/เล็กเท่านั้น ห้ามเว้นวรรค)</label>
+                    <input type="text" id="reg-user" required pattern="^[A-Za-z0-9]+$" placeholder="เช่น StudentPro2024">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>รหัสผ่าน (ครั้งที่ 1)</label>
+                        <input type="password" id="reg-pass1" required onkeyup="checkPassStrength(this.value)">
+                        <div class="pass-strength"><div id="strength-bar" class="pass-strength-bar"></div></div>
+                    </div>
+                    <div class="form-group">
+                        <label>ยืนยันรหัสผ่าน (ครั้งที่ 2)</label>
+                        <input type="password" id="reg-pass2" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ลิงก์ Facebook หรือ IG สำหรับติดต่อ</label>
+                    <input type="url" id="reg-contact" required placeholder="https://facebook.com/yourid">
+                </div>
+                <div class="form-group">
+                    <label>ลิงก์รูปโปรไฟล์ (URL รูปภาพ)</label>
+                    <input type="url" id="reg-avatar" placeholder="https://example.com/photo.jpg">
+                </div>
+                <div class="captcha-row">
+                    <div class="captcha-display" id="reg-captcha-show">ABCD</div>
+                    <input type="text" id="reg-captcha-input" placeholder="กรอกรหัส" required style="width: 120px; padding: 10px; border-radius: 10px; border: none;">
+                    <i class="fas fa-sync" onclick="refreshCaptcha('reg')" style="cursor: pointer; color: var(--primary);"></i>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px;">ยืนยันการสมัครสมาชิก</button>
+            </form>
+            <button class="btn" style="width: 100%; justify-content: center; color: var(--gray);" onclick="closeModal('regModal')">ยกเลิก</button>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-container" style="max-width: 400px;">
+            <div class="form-title">ยินดีต้อนรับกลับมา</div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="log-user" required>
+                </div>
+                <div class="form-group">
+                    <label>รหัสผ่าน</label>
+                    <input type="password" id="log-pass" required>
+                </div>
+                <div class="captcha-row">
+                    <div class="captcha-display" id="log-captcha-show">1234</div>
+                    <input type="text" id="log-captcha-input" placeholder="รหัส" required style="width: 100px; padding: 10px; border-radius: 10px; border: none;">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px;">เข้าสู่ระบบ</button>
+            </form>
+            <button class="btn" style="width: 100%; justify-content: center; color: var(--gray);" onclick="closeModal('loginModal')">ปิด</button>
+        </div>
+    </div>
+
+    <div class="modal" id="postModal">
+        <div class="modal-container">
+            <div class="form-title">ลงประกาศของคุณ</div>
+            <form id="postForm">
+                <div class="form-group">
+                    <label>ชื่องานหรือสินค้าที่ขาย</label>
+                    <input type="text" id="p-title" required placeholder="เช่น รับแก้โจทย์เลข ม.ปลาย">
+                </div>
+                <div class="form-group">
+                    <label>หมวดหมู่สินค้า</label>
+                    <select id="p-cat">
+                        <option value="homework">จ้างทำการบ้าน/ติว</option>
+                        <option value="design">งานกราฟิก/ตัดต่อ</option>
+                        <option value="stuff">ขายของมือสอง</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>ลิงก์รูปภาพสินค้า (URL รูปภาพ)</label>
+                    <input type="url" id="p-img" placeholder="https://example.com/product.jpg">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>ราคาเริ่มต้น (บาท)</label>
+                        <input type="number" id="p-min" value="1" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>ราคาสูงสุด (บาท)</label>
+                        <input type="number" id="p-max" value="300" max="10000" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>คำอธิบายเพิ่มเติม</label>
+                    <textarea id="p-desc" rows="3" placeholder="ระบุรายละเอียดงานหรือสภาพสินค้า"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 15px;">โพสต์ประกาศทันที</button>
+            </form>
+            <button class="btn" style="width: 100%; justify-content: center; color: var(--gray);" onclick="closeModal('postModal')">ยกเลิก</button>
+        </div>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-container">
+            <div class="form-title">ข้อมูลการสั่งซื้อและจัดส่ง</div>
+            <div class="order-step-info">
+                <i class="fas fa-info-circle"></i> ข้อมูลนี้จะถูกส่งไปยังผู้ขายเพื่อใช้ในการติดต่อและจัดส่งสินค้าเท่านั้น โปรดตรวจสอบให้ถูกต้อง
+            </div>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>ชื่อ-นามสกุล ผู้รับ</label>
+                    <input type="text" id="ship-name" required placeholder="สมชาย รักเรียน">
+                </div>
+                <div class="form-group">
+                    <label>เบอร์โทรศัพท์ที่ติดต่อได้</label>
+                    <input type="tel" id="ship-tel" required placeholder="08x-xxx-xxxx">
+                </div>
+                <div class="form-group">
+                    <label>ที่อยู่จัดส่งโดยละเอียด (บ้านเลขที่/ซอย/ถนน/ตึก/ชั้น)</label>
+                    <textarea id="ship-addr" rows="4" required placeholder="123/45 หมู่ 6 ต.บ้านใหม่..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center;">ยืนยันคำสั่งซื้อและเริ่มแชท</button>
+                    <button type="button" class="btn btn-outline" style="flex: 1; justify-content: center;" onclick="closeModal('orderModal')">ยกเลิก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="messenger-overlay" id="mainMessenger" style="display: none;">
+        <div class="msg-sidebar">
+            <div class="msg-sidebar-header">ข้อความของคุณ</div>
+            <div class="contact-list" id="contact-list-area">
+                </div>
+            <button class="btn" style="border-radius:0; color:var(--danger);" onclick="toggleMessenger()">ปิดหน้าต่างแชท</button>
+        </div>
+        <div class="msg-main">
+            <div class="msg-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div class="contact-avatar" id="chat-avatar" style="background: white; color: var(--primary);">?</div>
+                    <div>
+                        <strong id="chat-target-user">เลือกคนที่จะคุยด้วย</strong>
+                        <div style="font-size: 0.65rem; color: #dcf8c6;">ออนไลน์อยู่ในขณะนี้</div>
+                    </div>
+                </div>
+                <i class="fas fa-times" onclick="toggleMessenger()" style="cursor: pointer;"></i>
+            </div>
+            <div class="msg-body" id="chat-flow">
+                <div style="text-align: center; color: #aaa; margin-top: 100px;">
+                    <i class="fas fa-comments" style="font-size: 4rem; display: block; margin-bottom: 20px;"></i>
+                    เลือกรายการแชทเพื่อเริ่มสนทนา
+                </div>
+            </div>
+            <div class="msg-input-area">
+                <label for="img-upload" style="cursor: pointer; color: var(--primary); font-size: 1.2rem;">
+                    <i class="fas fa-image"></i>
+                </label>
+                <input type="file" id="img-upload" hidden accept="image/*" onchange="handleImageSend(this)">
+                <input type="text" id="chat-input" placeholder="พิมพ์ข้อความคุยกับผู้ขาย...">
+                <button class="btn-send" onclick="sendTextMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="main-toast">แจ้งเตือนระบบ</div>
+
+    <script>
+        // --- ส่วนที่ 1: การจัดการข้อมูล (State Management) ---
+        let users = JSON.parse(localStorage.getItem('SP_USERS')) || [];
+        let items = JSON.parse(localStorage.getItem('SP_ITEMS')) || [];
+        let chats = JSON.parse(localStorage.getItem('SP_CHATS')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('SP_CURRENT')) || null;
+        let siteSettings = JSON.parse(localStorage.getItem('SP_SETTINGS')) || { name: 'STUDENT PRO', hero: 'แหล่งรวมไอเทมและบริการ โดยนักเรียน เพื่อนักเรียน' };
+        
+        // NEW: Wishes and Logs
+        let wishlists = JSON.parse(localStorage.getItem('SP_WISH')) || [];
+        let systemLogs = JSON.parse(localStorage.getItem('SP_LOGS')) || [];
+
+        let activeChatPartner = null;
+        let tempCaptcha = "";
+
+        // --- ส่วนที่ 2: ระบบเริ่มต้น (Initialization) ---
+        window.onload = () => {
+            // Setup Admin
+            if (!users.find(u => u.username === 'admin')) {
+                users.push({ username: 'admin', password: 's_jiratchaya', role: 'admin', contact: 'admin-system', avatar: '', status: 'active', balance: 9999 });
+                localStorage.setItem('SP_USERS', JSON.stringify(users));
+            }
+
+            renderProducts();
+            updateUIVisibility();
+            applySiteSettings();
+            refreshCaptcha('reg');
+            refreshCaptcha('log');
+            
+            if(localStorage.getItem('SP_WARNING_ACCEPTED')) {
+                document.getElementById('warning-screen').style.display = 'none';
+            }
+        };
+
+        function applySiteSettings() {
+            document.getElementById('site-logo-text').innerHTML = `${siteSettings.name.split(' ')[0]}<span>${siteSettings.name.split(' ')[1] || ''}</span>`;
+            document.getElementById('hero-title').innerText = siteSettings.hero;
+            document.getElementById('site-title-tag').innerText = siteSettings.name + " | Student Marketplace";
+        }
+
+        function acceptWarning() {
+            localStorage.setItem('SP_WARNING_ACCEPTED', 'true');
+            document.getElementById('warning-screen').style.display = 'none';
+        }
+
+        // --- ส่วนที่ 3: ระบบสมาชิก (Auth) ---
+        function refreshCaptcha(type) {
+            let code = Math.random().toString(36).substring(2, 6).toUpperCase();
+            tempCaptcha = code;
+            document.getElementById(type + '-captcha-show').innerText = code;
+        }
+
+        // NEW: Pass Strength
+        function checkPassStrength(val) {
+            let bar = document.getElementById('strength-bar');
+            let width = val.length * 10;
+            if(width > 100) width = 100;
+            bar.style.width = width + '%';
+            bar.style.background = width < 40 ? 'red' : (width < 80 ? 'orange' : 'green');
+        }
+
+        document.getElementById('regForm').onsubmit = (e) => {
+            e.preventDefault();
+            const user = document.getElementById('reg-user').value;
+            const p1 = document.getElementById('reg-pass1').value;
+            const p2 = document.getElementById('reg-pass2').value;
+            const cap = document.getElementById('reg-captcha-input').value;
+
+            if (p1 !== p2) return showToast("รหัสผ่านไม่ตรงกัน!", "danger");
+            if (cap !== tempCaptcha) {
+                showToast("รหัส Captcha ไม่ถูกต้อง!", "danger");
+                refreshCaptcha('reg');
+                return;
+            }
+            if (users.find(u => u.username === user)) return showToast("ชื่อผู้ใช้นี้ถูกใช้งานแล้ว!", "danger");
+
+            const newUser = {
+                username: user,
+                password: p1,
+                contact: document.getElementById('reg-contact').value,
+                avatar: document.getElementById('reg-avatar').value || "",
+                role: 'student',
+                status: 'active',
+                joinDate: new Date().toLocaleDateString(),
+                balance: 100 // แถมเงินขวัญถุง
+            };
+
+            users.push(newUser);
+            addLog(`สมัครสมาชิกใหม่: ${user}`);
+            localStorage.setItem('SP_USERS', JSON.stringify(users));
+            showToast("สมัครสมาชิกสำเร็จ!", "success");
+            closeModal('regModal');
+        };
+
+        document.getElementById('loginForm').onsubmit = (e) => {
+            e.preventDefault();
+            const user = document.getElementById('log-user').value;
+            const pass = document.getElementById('log-pass').value;
+            const cap = document.getElementById('log-captcha-input').value;
+
+            if(cap !== tempCaptcha) {
+                showToast("Captcha ผิด!", "danger");
+                refreshCaptcha('log');
+                return;
+            }
+
+            const foundUser = users.find(u => u.username === user && u.password === pass);
+            if(foundUser) {
+                if (foundUser.status === 'blocked') return showToast("บัญชีนี้ถูกระงับการใช้งานโดยแอดมิน", "danger");
+                currentUser = foundUser;
+                localStorage.setItem('SP_CURRENT', JSON.stringify(currentUser));
+                showToast("เข้าสู่ระบบสำเร็จ", "success");
+                addLog(`เข้าสู่ระบบ: ${user}`);
+                location.reload();
+            } else {
+                showToast("ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง", "danger");
+            }
+        };
+
+        function logout() {
+            addLog(`ออกจากระบบ: ${currentUser.username}`);
+            localStorage.removeItem('SP_CURRENT');
+            location.reload();
+        }
+
+        function updateUIVisibility() {
+            if(currentUser) {
+                document.getElementById('guest-nav').style.display = 'none';
+                document.getElementById('user-nav').style.display = 'flex';
+                document.getElementById('user-balance').innerText = (currentUser.balance || 0).toFixed(2);
+                if(currentUser.role === 'admin') {
+                    document.getElementById('admin-btn-area').style.display = 'block';
+                }
+            }
+        }
+
+        // --- ส่วนที่ 4: ระบบสินค้า ---
+        document.getElementById('postForm').onsubmit = (e) => {
+            e.preventDefault();
+            const newItem = {
+                id: 'P' + Date.now(),
+                owner: currentUser.username,
+                title: document.getElementById('p-title').value,
+                cat: document.getElementById('p-cat').value,
+                min: document.getElementById('p-min').value,
+                max: document.getElementById('p-max').value,
+                desc: document.getElementById('p-desc').value,
+                img: document.getElementById('p-img').value || "",
+                icon: getIconByCat(document.getElementById('p-cat').value),
+                rating: (Math.random() * 2 + 3).toFixed(1) // สุ่มคะแนนเริ่มต้น 3.0 - 5.0
+            };
+
+            items.push(newItem);
+            addLog(`ลงประกาศสินค้า: ${newItem.title} โดย ${currentUser.username}`);
+            localStorage.setItem('SP_ITEMS', JSON.stringify(items));
+            showToast("ลงประกาศเรียบร้อย!", "success");
+            closeModal('postModal');
+            renderProducts();
+        };
+
+        function getIconByCat(cat) {
+            const icons = { homework: '📚', design: '🎨', stuff: '📦' };
+            return icons[cat] || '✨';
+        }
+
+        function renderProducts(filter = 'all', searchData = null) {
+            const display = document.getElementById('main-product-display');
+            display.innerHTML = "";
+            
+            let filteredItems = filter === 'all' ? items : items.filter(i => i.cat === filter);
+            
+            // NEW: Search Logic
+            if(searchData) {
+                filteredItems = items.filter(i => i.title.toLowerCase().includes(searchData.toLowerCase()) || i.cat.toLowerCase().includes(searchData.toLowerCase()));
+            }
+
+            if(filteredItems.length === 0) {
+                display.innerHTML = `<div class="empty-illustration"><i class="fas fa-search"></i><h3>ไม่พบรายการ</h3></div>`;
+                return;
+            }
+
+            filteredItems.forEach(item => {
+                let visual = item.img ? `<img src="${item.img}">` : item.icon;
+                let isWished = wishlists.includes(item.id) ? 'active' : '';
+                
+                display.innerHTML += `
+                    <div class="product-card">
+                        <div class="wishlist-btn ${isWished}" onclick="toggleWish('${item.id}')"><i class="fas fa-heart"></i></div>
+                        <div class="card-image">${visual}</div>
+                        <div class="card-body">
+                            <span class="category-tag">${item.cat}</span>
+                            <h3 class="card-title">${item.title}</h3>
+                            <div class="rating-stars"><i class="fas fa-star"></i> ${item.rating || '5.0'} (รีวิวจากเพื่อน)</div>
+                            <p style="font-size:0.8rem; color:#666; margin-bottom:10px;">โดย: ${item.owner}</p>
+                            <div class="card-meta">
+                                <span class="price-text">฿${item.min}-${item.max}</span>
+                                <button class="btn btn-primary" onclick="initiatePurchase('${item.owner}')">ซื้อเลย / แชท</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // NEW: Search and Wishlist functions
+        function searchItems() {
+            let val = document.getElementById('main-search-input').value;
+            renderProducts('all', val);
+        }
+
+        function toggleWish(id) {
+            if(!currentUser) return openModal('loginModal');
+            if(wishlists.includes(id)) {
+                wishlists = wishlists.filter(i => i !== id);
+                showToast("นำออกจากรายการโปรด", "warning");
+            } else {
+                wishlists.push(id);
+                showToast("เพิ่มในรายการโปรดแล้ว", "success");
+            }
+            localStorage.setItem('SP_WISH', JSON.stringify(wishlists));
+            renderProducts();
+        }
+
+        // --- ส่วนที่ 5: ระบบจัดการแชท (New Multi-Chat System) ---
+        function toggleMessenger() {
+            const m = document.getElementById('mainMessenger');
+            if (m.style.display === 'none') {
+                m.style.display = 'flex';
+                renderContactList();
+            } else {
+                m.style.display = 'none';
+            }
+        }
+
+        function renderContactList() {
+            const listArea = document.getElementById('contact-list-area');
+            listArea.innerHTML = "";
+            
+            let partners = [];
+            chats.forEach(c => {
+                if (c.from === currentUser.username) partners.push(c.to);
+                if (c.to === currentUser.username) partners.push(c.from);
+            });
+            partners = [...new Set(partners)];
+
+            if (partners.length === 0) {
+                listArea.innerHTML = "<p style='padding:20px; color:#aaa; font-size:0.8rem;'>ไม่มีแชทในขณะนี้</p>";
+                return;
+            }
+
+            partners.forEach(p => {
+                const partnerData = users.find(u => u.username === p) || { avatar: '' };
+                const isActive = activeChatPartner === p ? 'active' : '';
+                listArea.innerHTML += `
+                    <div class="contact-item ${isActive}" onclick="openChat('${p}')">
+                        <div class="contact-avatar">${partnerData.avatar ? `<img src="${partnerData.avatar}" style="width:100%">` : p[0].toUpperCase()}</div>
+                        <div style="font-size:0.9rem; font-weight:500;">${p}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function initiatePurchase(seller) {
+            if(!currentUser) return openModal('loginModal');
+            if(currentUser.username === seller) return showToast("นี่คือสินค้าของคุณเอง!", "warning");
+            activeChatPartner = seller;
+            openModal('orderModal');
+        }
+
+        document.getElementById('orderForm').onsubmit = (e) => {
+            e.preventDefault();
+            const msg = `🔔 คำสั่งซื้อใหม่!\nชื่อ: ${document.getElementById('ship-name').value}\nโทร: ${document.getElementById('ship-tel').value}\nที่อยู่: ${document.getElementById('ship-addr').value}`;
+            saveMessage(currentUser.username, activeChatPartner, msg);
+            addLog(`คำสั่งซื้อ: ${currentUser.username} -> ${activeChatPartner}`);
+            closeModal('orderModal');
+            document.getElementById('mainMessenger').style.display = 'flex';
+            openChat(activeChatPartner);
+        };
+
+        function openChat(partner) {
+            activeChatPartner = partner;
+            const partnerData = users.find(u => u.username === partner) || { avatar: '' };
+            document.getElementById('chat-target-user').innerText = partner;
+            document.getElementById('chat-avatar').innerHTML = partnerData.avatar ? `<img src="${partnerData.avatar}" style="width:100%">` : partner[0].toUpperCase();
+            renderContactList();
+            renderMessages();
+        }
+
+        function renderMessages() {
+            if (!activeChatPartner) return;
+            const flow = document.getElementById('chat-flow');
+            flow.innerHTML = "";
+            const filtered = chats.filter(c => (c.from === currentUser.username && c.to === activeChatPartner) || (c.from === activeChatPartner && c.to === currentUser.username));
+            filtered.forEach(m => {
+                const side = m.from === currentUser.username ? 'buyer' : 'seller';
+                flow.innerHTML += `<div class="bubble ${side}">${m.isImg ? `<img src="${m.text}">` : m.text}<div style="font-size:0.6rem; opacity:0.6; margin-top:5px;">${m.time}</div></div>`;
+            });
+            flow.scrollTop = flow.scrollHeight;
+        }
+
+        function sendTextMessage() {
+            const input = document.getElementById('chat-input');
+            if (!input.value.trim() || !activeChatPartner) return;
+            saveMessage(currentUser.username, activeChatPartner, input.value);
+            input.value = "";
+        }
+
+        function handleImageSend(input) {
+            const file = input.files[0];
+            if (!file || !activeChatPartner) return;
+            const reader = new FileReader();
+            reader.onload = (e) => saveMessage(currentUser.username, activeChatPartner, e.target.result, true);
+            reader.readAsDataURL(file);
+        }
+
+        function saveMessage(sender, receiver, text, isImg = false) {
+            chats.push({ from: sender, to: receiver, text: text, isImg: isImg, time: new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) });
+            localStorage.setItem('SP_CHATS', JSON.stringify(chats));
+            renderMessages();
+        }
+
+        // NEW: Logging System
+        function addLog(action) {
+            systemLogs.unshift({ action, time: new Date().toLocaleString() });
+            if(systemLogs.length > 50) systemLogs.pop();
+            localStorage.setItem('SP_LOGS', JSON.stringify(systemLogs));
+        }
+
+        // --- ส่วนที่ 6: ระบบ Admin Dashboard (Back-end) ---
+        function switchAdminTab(tab) {
+            const area = document.getElementById('admin-main-view');
+            const itemsMenu = document.querySelectorAll('.admin-menu-item');
+            itemsMenu.forEach(i => i.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            if (tab === 'stats') {
+                area.innerHTML = `
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
+                        <div class="stat-card"><div class="stat-val">${users.length}</div> คน<br>ผู้ใช้งานทั้งหมด</div>
+                        <div class="stat-card"><div class="stat-val">${items.length}</div> ชิ้น<br>ประกาศขายทั้งหมด</div>
+                        <div class="stat-card"><div class="stat-val">${chats.length}</div> ข้อความ<br>การคุยในระบบ</div>
+                    </div>
+                `;
+            } else if (tab === 'users') {
+                let userRows = users.map(u => `
+                    <tr style="border-bottom:1px solid #eee;">
+                        <td style="padding:15px;">${u.username} ${u.role === 'admin' ? '⭐' : ''}</td>
+                        <td>${u.status === 'blocked' ? '<span style="color:red">Blocked</span>' : 'ปกติ'}</td>
+                        <td><button class="btn" onclick="adminResetPass('${u.username}')">Reset</button></td>
+                        <td>
+                            ${u.username !== 'admin' ? `
+                                <button class="btn" style="color:var(--danger)" onclick="adminToggleBlock('${u.username}')">${u.status === 'blocked' ? 'Unblock' : 'Block'}</button>
+                                <button class="btn" onclick="adminDeleteUser('${u.username}')"><i class="fas fa-trash"></i></button>
+                            ` : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+                area.innerHTML = `<table style="width:100%; background:white; border-radius:15px; overflow:hidden;">
+                    <thead style="background:#f1f5f9;"><tr><th style="padding:15px; text-align:left;">ชื่อผู้ใช้</th><th>สถานะ</th><th>รหัส</th><th>จัดการ</th></tr></thead>
+                    <tbody>${userRows}</tbody>
+                </table>`;
+            } else if (tab === 'products') {
+                let prodRows = items.map(i => `
+                    <div style="background:white; padding:15px; margin-bottom:10px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+                        <div><b>${i.title}</b><br><small>ผู้ขาย: ${i.owner}</small></div>
+                        <button class="btn btn-primary" style="background:var(--danger)" onclick="deleteItem('${i.id}')">ลบสินค้า</button>
+                    </div>
+                `).join('');
+                area.innerHTML = prodRows || 'ไม่มีสินค้า';
+            } else if (tab === 'settings') {
+                area.innerHTML = `
+                    <div style="background:white; padding:30px; border-radius:20px;">
+                        <div class="form-group"><label>ชื่อเว็บไซต์</label><input type="text" id="set-name" value="${siteSettings.name}"></div>
+                        <div class="form-group"><label>ข้อความโปรโมท (Hero)</label><input type="text" id="set-hero" value="${siteSettings.hero}"></div>
+                        <button class="btn btn-primary" onclick="saveSettings()">บันทึกการตั้งค่า</button>
+                    </div>
+                `;
+            } else if (tab === 'logs') {
+                // NEW: Render Logs
+                let logRows = systemLogs.map(l => `
+                    <div style="font-size:0.8rem; padding:8px; border-bottom:1px solid #eee;">
+                        <span style="color:var(--primary)">[${l.time}]</span> ${l.action}
+                    </div>
+                `).join('');
+                area.innerHTML = `<div style="background:white; padding:20px; border-radius:15px;">${logRows || 'ไม่มีประวัติ'}</div>`;
+            }
+        }
+
+        function adminResetPass(target) {
+            const newPass = prompt("ระบุรหัสผ่านใหม่สำหรับ " + target);
+            if (newPass) {
+                users.find(u => u.username === target).password = newPass;
+                addLog(`Admin รีเซ็ตรหัสผ่านของ: ${target}`);
+                localStorage.setItem('SP_USERS', JSON.stringify(users));
+                showToast("เปลี่ยนรหัสผ่านสำเร็จ", "success");
+            }
+        }
+
+        function adminToggleBlock(target) {
+            const u = users.find(u => u.username === target);
+            u.status = (u.status === 'blocked') ? 'active' : 'blocked';
+            addLog(`Admin เปลี่ยนสถานะ ${target} เป็น ${u.status}`);
+            localStorage.setItem('SP_USERS', JSON.stringify(users));
+            switchAdminTab('users');
+        }
+
+        function adminDeleteUser(target) {
+            if (confirm("ยืนยันการลบผู้ใช้ " + target + "?")) {
+                users = users.filter(u => u.username !== target);
+                items = items.filter(i => i.owner !== target);
+                addLog(`Admin ลบผู้ใช้: ${target}`);
+                localStorage.setItem('SP_USERS', JSON.stringify(users));
+                localStorage.setItem('SP_ITEMS', JSON.stringify(items));
+                switchAdminTab('users');
+            }
+        }
+
+        function saveSettings() {
+            siteSettings.name = document.getElementById('set-name').value;
+            siteSettings.hero = document.getElementById('set-hero').value;
+            localStorage.setItem('SP_SETTINGS', JSON.stringify(siteSettings));
+            addLog(`Admin แก้ไขตั้งค่าเว็บไซต์`);
+            showToast("บันทึกเรียบร้อย กรุณารีเฟรชหน้าเว็บ", "success");
+            setTimeout(() => location.reload(), 1000);
+        }
+
+        function deleteItem(id) {
+            if(confirm("ลบประกาศนี้?")) {
+                let item = items.find(i => i.id === id);
+                addLog(`ลบสินค้า: ${item.title}`);
+                items = items.filter(i => i.id !== id);
+                localStorage.setItem('SP_ITEMS', JSON.stringify(items));
+                renderProducts();
+                if (currentUser.role === 'admin') switchAdminTab('products');
+            }
+        }
+
+        function showSection(sec) {
+            document.getElementById('home-sec').style.display = sec === 'home' ? 'block' : 'none';
+            document.getElementById('admin-sec').style.display = sec === 'admin' ? 'block' : 'none';
+            if (sec === 'admin') switchAdminTab('stats');
+        }
+
+        function filterProducts() { renderProducts(document.getElementById('filter-cat').value); }
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function showToast(msg, type = "success") {
+            const t = document.getElementById('main-toast');
+            t.innerText = msg;
+            t.style.borderLeftColor = type === 'success' ? 'var(--success)' : 'var(--danger)';
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
+        }
+    </script>
+</body>
+</html>
